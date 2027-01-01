@@ -13,8 +13,8 @@ h1{font-size:19pt;margin:0;border-bottom:1.2mm solid #f2c230;padding-bottom:2mm;
 .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
 table{border-collapse:collapse;width:100%}td,th{border:.25mm solid #777;padding:.7mm 2mm;text-align:left}th{background:#eee;font-size:9.5pt}
 .sw{display:inline-block;width:9mm;height:4mm;border:.2mm solid #555;vertical-align:-.7mm;margin-right:2mm}
-.b{font-weight:700;font-size:12pt}.warn{background:#ffe38a;padding:2mm 3mm;font-weight:700;margin:0}
-.pol{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;text-align:center;line-height:1.35}.pol svg{height:27mm;max-width:100%}
+#l td{line-height:1.3}.b{font-weight:700;font-size:12pt}.warn{background:#ffe38a;padding:2mm 3mm;font-weight:700;margin:0}
+.pol{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;text-align:center;line-height:1.35}.pol svg{height:23mm;max-width:100%}
 .real{display:flex;gap:5mm;align-items:flex-end;flex-wrap:wrap}.real div{text-align:center;font-size:8.5pt;line-height:1.2}.real svg{display:block;margin:0 auto 1mm}
 @media print{body{background:#fff}.bar{display:none}.sheet{margin:0;break-after:page}.sheet:last-of-type{break-after:auto}}
 </style></head><body>
@@ -40,8 +40,8 @@ table{border-collapse:collapse;width:100%}td,th{border:.25mm solid #777;padding:
   </div>
   <div><h2>극성</h2><div class="pol" id="p"></div><p class="warn" style="margin-top:2mm">탄탈의 줄은 +, 전해의 줄은 −. 서로 반대입니다.</p></div>
   <div><h2>LED 저항</h2><p class="b">저항(Ω) = (전원 V − Vf × LED 수) ÷ 전류(A)<br>전류(A) = (전원 V − Vf × LED 수) ÷ 저항(Ω)</p>
-    <p>아래 표는 20mA일 때 쓸 표준 저항입니다. “부족”은 전압이 모자라 저항으로 맞출 수 없는 조합이고, *는 남는 전압이 작아 전류가 흔들리기 쉬운 조합입니다.</p>
-    <table style="margin-top:2mm"><thead><tr><th rowspan="2">LED 수</th><th colspan="2">Vf 2.0V</th><th colspan="2">Vf 3.0V</th><th colspan="2">Vf 3.2V</th><th colspan="2">우리 LED Vf ____V</th></tr><tr><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th></tr></thead><tbody id="l"></tbody></table></div>
+    <p><b>전류는 정격의 70% 이하로 씁니다.</b> 3파이(정격 20mA) 14mA, 5파이(정격 50mA) 35mA, 2835(정격 150mA)는 열 때문에 보통 40mA 이하입니다. 아래 표는 2835를 40mA로 쓸 때의 표준 저항과 저항 크기입니다. “부족”은 전압이 모자라 저항으로 맞출 수 없는 조합이고, *는 남는 전압이 작아 전류가 흔들리기 쉬운 조합입니다. “1개로 부족”은 열이 많아 칩저항 1개로는 안 되는 조합입니다.</p>
+    <table style="margin-top:2mm"><thead><tr><th rowspan="2">LED 수</th><th colspan="2">Vf 2.8V</th><th colspan="2">Vf 3.0V</th><th colspan="2">Vf 3.2V</th><th colspan="2">우리 LED Vf ____V</th></tr><tr><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th></tr></thead><tbody id="l"></tbody></table></div>
   <p style="margin-top:auto;font-size:8.5pt;color:#444">일렉트레이너 홍반장 · 크기와 정격은 대표값입니다. 실제 작업은 작업지시서와 부품 규격서를 따릅니다.</p>
 </div>
 <script src="parts.js"></script>
@@ -56,7 +56,7 @@ $('z').innerHTML = SIZES.map(s => tr([`<b>${s.mm}</b>`, s.inch, `${s.l.toFixed(1
 $('real').innerHTML = SIZES.map(s => `<div><svg width="${s.l}mm" height="${s.w}mm" viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#1b1c1f"/></svg>${s.mm}</div>`).join('') + '<div><svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.15 0V3M49.850 0V3M0 1.500H50" stroke="#111" stroke-width=".3"/></svg>50mm</div>';
 $('k').innerHTML = [[10, ''], [100, ''], [1e3, '0.001µF'], [1e4, '0.01µF'], [1e5, '100nF'], [1e6, '1000nF'], [1e7, '칩·탄탈 공통'], [1e8, '탄탈 107C = 16V']].map(([p, o]) => tr([`<b>${capCode(p)}</b>`, fmtC(p), o])).join('');
 $('p').innerHTML = [[pol.tant(), '칩 탄탈', '줄이 +'], [pol.dipT(), '리드 탄탈', '+ 표시가 +'], [pol.smdE(), '칩 전해', '검은 칠이 −'], [pol.dipE(), '리드 전해', '줄이 −<br>긴 다리 +'], [pol.dipL(), '리드 LED', '긴 다리 +<br>납작한 쪽 −'], [pol.smdL(), '칩 LED', '깎인 쪽 보통 −<br>규격서 확인']].map(([a, n, t]) => `<div>${a}<br>${n}<br><b>${t}</b></div>`).join('');
-$('l').innerHTML = [3, 4, 5, 6].map(n => tr([`<b>${n}개</b>`, ...[2, 3, 3.2].flatMap(vf => [12, 24].map(v => { const q = ledR(v, n, vf, 20); return q.r ? fmtR(nextE24(q.r)) + (q.vr < v * .15 ? '*' : '') : '부족'; })), '', ''])).join('');
+$('l').innerHTML = [3, 4, 5, 6].map(n => tr([`<b>${n}개</b>`, ...[2.8, 3, 3.2].flatMap(vf => [12, 24].map(v => { const q = ledR(v, n, vf, 40); if (!q.r) return '부족'; const R = nextE24(q.r), w = q.vr * q.vr / R, s = SIZES.find(s => s.p >= 0.25 && s.p >= w * 2); return `<b>${fmtR(R)}</b>${q.vr < v * .15 ? '*' : ''}<br>${s ? s.mm : '1개로 부족'}`; })), '', ''])).join('');
 }
 </script>
 </body></html>
