@@ -48,6 +48,20 @@ function bandsFor(ohm, n) {
   const d = String(Math.round(ohm / 10 ** m));
   return [...d].map(Number).concat(m < 0 ? (m === -1 ? 10 : 11) : m, n === 4 ? 10 : 1);
 }
+/* 사람이 적은 저항값(10k, 4.7kΩ, 4K7, 220옴, 1M) → Ω 또는 null */
+function readOhm(raw) {
+  const s = raw.replace(/[\s,]/g, '').replace(/(Ω|Ω|옴|ohms?)$/i, '').replace(/킬로/, 'k').replace(/메가/, 'M');
+  let m = s.match(/^(\d*\.?\d+)([rkm]?)$/i), v;
+  if (m) v = +m[1]; else if ((m = s.match(/^(\d+)([rkm])(\d+)$/i))) v = +(m[1] + '.' + m[3]); else return null;
+  return v > 0 ? +(v * { '': 1, r: 1, k: 1e3, m: 1e6 }[m[2].toLowerCase()]).toPrecision(9) : null;
+}
+/* 이 값을 n색띠로 나타낼 수 있으면 색띠 배열, 아니면 null */
+function exactBands(ohm, n) {
+  const m = Math.floor(Math.log10(ohm) + 1e-9) - n + 3;
+  if (m < -2 || m > 9) return null;
+  const b = bandsFor(ohm, n);
+  return b.length === n && Math.abs(bandValue(b).ohm / ohm - 1) < 1e-6 ? b : null;
+}
 /* 칩저항 표시 → {ohm, how} 또는 null */
 function readSmdR(raw) {
   const s = raw.trim().toUpperCase();
@@ -111,4 +125,4 @@ const art = {
   smdL: () => svg(160, 110, `<rect x="4" y="22" width="152" height="66" fill="#c6cbcf"/><path d="M18 8H142V102H32L18 88Z" fill="#f4f4ef" stroke="#0005"/><rect x="36" y="22" width="90" height="66" rx="12" fill="#f3cf3b"/>`, '칩 LED. 모서리가 깎인 표시가 있음'),
   dipL: () => svg(130, 190, `<path d="M48 110V186" stroke="${LEAD}" stroke-width="5"/><path d="M84 110V160" stroke="${LEAD}" stroke-width="5"/><path d="M34 100V46A31 34 0 0 1 96 46V100Z" fill="#e2362c"/><path d="M28 98H100V114H28Z" fill="#b92a22"/>`, '리드 LED. 긴 다리가 플러스, 납작한 면이 마이너스'),
 };
-if (typeof module !== 'undefined') module.exports = { COLORS, E96, SIZES, bandValue, bandsFor, readSmdR, readCap, capCode, nextE24, ledR, ledI, chipFor, fmtR, fmtC };
+if (typeof module !== 'undefined') module.exports = { COLORS, E96, SIZES, bandValue, bandsFor, readOhm, exactBands, readSmdR, readCap, capCode, nextE24, ledR, ledI, chipFor, fmtR, fmtC };
