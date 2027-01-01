@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>부품 읽기: 저항·콘덴서·LED | 일렉트레이너 홍반장</title>
+<meta name="claude:search" content="수삽·납땜 작업자를 위한 한국어 부품 읽기 교육 페이지. 저항 색띠 4색·5색, SMD 저항 값과 크기, 콘덴서 104와 0.1µF 변환, 탄탈·전해콘덴서 극성, 릴 라벨 고르기, LED 직렬 저항 계산기와 연습 문제가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 사이트 공통 색(제어반 회백색 + 경고 노랑). 부품 그림은 작업 매트 위에 놓는다 */
+:root{--bg:#eef0ee;--panel:#f9faf9;--fg:#1d2422;--muted:#55605c;--line:#c9cfcc;--accent:#f2c230;--accent-ink:#1a1500;--ok:#1a7a42;--bad:#b93226;--mat:#dfe4e1;--plus:#c62f22;--minus:#2458b8;
+  --f:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a19;--panel:#1d2423;--fg:#e6ebe8;--muted:#a3b0ab;--line:#3a4643;--ok:#4cc27e;--bad:#ff7a6b;--mat:#4a5653;--plus:#ff7566;--minus:#7ea8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a19;--panel:#1d2423;--fg:#e6ebe8;--muted:#a3b0ab;--line:#3a4643;--ok:#4cc27e;--bad:#ff7a6b;--mat:#4a5653;--plus:#ff7566;--minus:#7ea8ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(24px,4vw,31px)}h3{font-size:19px}
+section,header{display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)}.small{font-size:15px}.mono{font-family:var(--m);font-weight:700}
+.prose{max-width:66ch}a{color:inherit}
+.back{max-width:1080px;margin:0 auto 20px;font-size:15px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+nav.toc a{flex:none;padding:9px 12px;border-radius:6px;text-decoration:none;font-weight:700;font-size:15px}
+nav.toc a:hover{background:var(--mat)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lineup a{background:var(--mat);padding:14px 10px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;line-height:1.35}
+.lineup a:hover{background:var(--panel)}.lineup svg{height:88px;max-width:100%}.lineup b{font-size:16px}
+.pol{font-size:13px;font-weight:700;padding:2px 9px;border-radius:3px;background:var(--panel);color:var(--fg);border:1px solid var(--line)}.pol.y{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.art{background:var(--mat);border-radius:6px;padding:16px;display:flex;justify-content:center;align-items:center}.art svg{width:100%;max-width:340px;max-height:190px}
+.out{font-family:var(--m);font-weight:700;font-size:34px;line-height:1.2}.out small{font-family:var(--f);font-size:17px}
+.note{background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:14px 18px}
+label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+input,select{font:inherit;font-size:18px;font-family:var(--m);padding:9px 12px;min-height:46px;width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--muted);border-radius:6px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:8px 16px;border:1px solid var(--muted);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:is(button,input,select,a):focus-visible{outline:3px solid var(--minus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}.bands select{font-family:var(--f);font-size:16px;padding:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:30px;height:20px;border-radius:3px;border:1px solid #0005;vertical-align:-4px;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:flex-end;background:var(--mat);padding:20px;border-radius:6px}.chips div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;line-height:1.3;text-align:center}
+.chips i{display:block;background:linear-gradient(90deg,#d4d8db 0 18%,#1b1c1f 18% 82%,#d4d8db 82%);border:1px solid #0005}
+.reel{background:#fff;color:#111;border:2px solid #111;border-radius:4px;padding:12px 14px;font-family:var(--m);font-weight:700;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.reel mark{background:#ffe38a;color:#111;padding:1px 2px}.reel sup{font-size:12px;font-family:var(--f)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{font-family:var(--m);font-weight:700}dd{margin:0}
+.plus{color:var(--plus);font-weight:700}.minus{color:var(--minus);font-weight:700}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.vbar{display:flex;height:58px;border-radius:6px;overflow:hidden;border:1px solid #0006}.vbar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#1a1500;background:#f7d84e;border-right:1px solid #0006;line-height:1.2;text-align:center;overflow:hidden}.vbar .r{background:#1b1c1f;color:#fff;border:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.stats div{background:var(--bg);padding:12px 14px}.stats b{display:block;font-family:var(--m);font-size:23px;line-height:1.3}.stats span{font-size:14px;color:var(--muted)}
+.msg{padding:12px 16px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}.msg.bad{border:2px solid var(--bad)}.msg.bad b{color:var(--bad)}.msg.ok b{color:var(--ok)}
+#qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}#qa button{text-align:left;padding:12px 16px}#qa .reel{border:0;padding:0;background:none;color:inherit}
+#qa [data-s=right]{background:var(--ok);color:var(--bg);border-color:var(--ok);opacity:1}#qa [data-s=wrong]{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (min-width:860px){.lineup{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:520px){.card{padding:16px 14px}th,td{padding:8px 6px}table{font-size:15px}.lineup{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="back"><a href="../../">← 일렉트레이너 홍반장 · 전체 목차</a></div>
+<div class="wrap">
+<header>
+  <h1>부품 읽기: 저항·콘덴서·LED</h1>
+  <p class="prose muted">LED 조명 납땜과 수삽 작업을 하는 분을 위한 자료입니다. 회로를 몰라도 됩니다. 작업지시서에 적힌 부품을 찾아, 맞는 방향으로 꽂는 것이 목표입니다. 모르는 부품을 누르면 읽는 법으로 갑니다.</p>
+  <div class="lineup" id="lineup"></div>
+</header>
+
+<nav class="toc" aria-label="차례"><a href="#band">색띠</a><a href="#smd">SMD 저항</a><a href="#size">칩 크기</a><a href="#cap">콘덴서 104</a><a href="#reel">릴 라벨</a><a href="#polar">극성</a><a href="#led">LED 계산</a><a href="#insert">수삽 확인</a><a href="#bend">다리 굽히기</a><a href="#quiz">연습</a></nav>
+
+<section id="band">
+  <h2>저항 색띠: 색을 숫자로 바꿔 읽습니다</h2>
+  <p class="prose">저항은 전류를 줄이는 부품이고 단위는 Ω(옴)입니다. 1,000Ω은 1kΩ, 1,000kΩ은 1MΩ입니다. 저항은 방향이 없어서 어느 쪽으로 꽂아도 됩니다.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row" id="bn"><button type="button" data-n="4" aria-pressed="true">4색띠</button><button type="button" data-n="5" aria-pressed="false">5색띠</button></div>
+      <div class="art" id="bart"></div>
+      <div class="bands" id="bsel"></div>
+      <div aria-live="polite"><div class="out" id="bout"></div><p id="bhow"></p></div>
+    </div>
+    <div class="card">
+      <h3>색과 숫자</h3>
+      <table><thead><tr><th>색</th><th>숫자</th><th>뒤에 붙는 0</th><th>오차</th></tr></thead><tbody id="ctab"></tbody></table>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>4색띠</h3><p>숫자, 숫자, 0의 개수, 오차 순서입니다.</p><p>갈색·검정·주황·금색이면 1, 0, 0을 3개라서 10,000Ω, 곧 <b>10kΩ</b>입니다.</p></div>
+    <div class="card"><h3>5색띠</h3><p>숫자가 하나 더 있습니다. 숫자 3개, 0의 개수, 오차 순서입니다.</p><p>갈색·검정·검정·빨강·갈색이면 100에 0을 2개 붙여 <b>10kΩ</b>입니다.</p></div>
+    <div class="card"><h3>어느 쪽부터 읽나</h3><p>금색이나 은색 띠를 <b>오른쪽</b>에 두고 왼쪽부터 읽습니다. 5색띠는 간격이 넓게 떨어진 띠가 오른쪽입니다. 헷갈리면 테스터로 재서 확인합니다.</p></div>
+  </div>
+  <div class="card"><h3>리드 저항 크기는 W(와트)를 뜻합니다</h3><p>값이 같아도 몸통이 크면 더 큰 전력을 견딥니다. 지시서의 W가 다르면 다른 부품입니다.</p>
+    <table><thead><tr><th>전력</th><th>몸통 길이</th><th>몸통 굵기</th></tr></thead><tbody><tr><td>1/6W</td><td>약 3.4mm</td><td>1.9mm</td></tr><tr><td>1/4W</td><td>약 6.3mm</td><td>2.4mm</td></tr><tr><td>1/2W</td><td>약 9mm</td><td>3.3mm</td></tr><tr><td>1W</td><td>약 11.5mm</td><td>4.5mm</td></tr><tr><td>2W</td><td>약 15.5mm</td><td>5mm</td></tr></tbody></table>
+    <p class="small muted">일반형 탄소피막 저항 기준입니다. 같은 전력의 소형품은 한 단계 작습니다.</p></div>
+</section>
+
+<section id="smd">
+  <h2>SMD 저항: 마지막 숫자는 0의 개수입니다</h2>
+  <div class="grid g2">
+    <div class="card">
+      <label for="sin">저항에 적힌 글자를 넣어 보세요<input id="sin" value="103" maxlength="5" autocomplete="off" autocapitalize="characters"></label>
+      <div class="row" id="sex"></div>
+      <div class="art" id="sart"></div>
+      <div aria-live="polite"><div class="out" id="sout"></div><p id="show"></p></div>
+    </div>
+    <div class="card">
+      <h3>적힌 모양별로 읽는 법</h3>
+      <table><thead><tr><th>모양</th><th>예</th><th>읽기</th></tr></thead><tbody>
+      <tr><td>숫자 3개</td><td class="mono">103</td><td>10에 0을 3개, 10kΩ</td></tr>
+      <tr><td>숫자 4개</td><td class="mono">1002</td><td>100에 0을 2개, 10kΩ</td></tr>
+      <tr><td>R이 있음</td><td class="mono">4R7</td><td>R은 소수점, 4.7Ω</td></tr>
+      <tr><td>0만 있음</td><td class="mono">000</td><td>0Ω 점퍼</td></tr>
+      <tr><td>숫자 2개+글자</td><td class="mono">01C</td><td>1% 저항 번호표, 10kΩ</td></tr></tbody></table>
+      <p><b>100은 100Ω이 아니라 10Ω입니다.</b> 10에 0을 0개 붙이기 때문입니다. 100Ω은 101 또는 1000으로 적힙니다.</p>
+      <p>1005(0402) 이하의 저항에는 글자가 없습니다. 릴 라벨로만 구분합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="size">
+  <h2>칩 크기: 같은 부품에 이름이 두 개입니다</h2>
+  <p class="prose">칩저항과 칩콘덴서는 같은 크기 이름을 씁니다. 앞 두 자리는 길이, 뒤 두 자리는 폭입니다. <b>1608은 1.6mm × 0.8mm</b>이고, 이것을 인치로 부르면 <b>0603</b>입니다.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid g2">
+    <div class="card"><div class="scroll"><table><thead><tr><th>mm 이름</th><th>인치 이름</th><th>길이 × 폭</th><th>칩저항 전력</th></tr></thead><tbody id="stab"></tbody></table></div><p class="small muted">칩저항의 일반 정격입니다. 고전력품은 더 크므로 라벨과 지시서를 따릅니다. 콘덴서에는 W 대신 V(전압)를 봅니다.</p></div>
+    <div class="card"><div class="note"><b>0603은 두 가지입니다.</b> 인치 0603은 1.6 × 0.8mm이고, mm 0603은 0.6 × 0.3mm입니다. 라벨에 0603만 있으면 실물 크기나 mm 표기를 함께 확인하세요.</div>
+      <h3>많이 쓰는 짝 외우기</h3><ul><li>1005 = 인치 0402</li><li>1608 = 인치 0603</li><li>2012 = 인치 0805</li><li>3216 = 인치 1206</li></ul>
+      <p>LED의 2835와 5050은 mm 이름입니다. 2.8 × 3.5mm, 5.0 × 5.0mm입니다.</p></div>
+  </div>
+</section>
+
+<section id="cap">
+  <h2>콘덴서: 104와 0.1µF은 같은 말입니다</h2>
+  <div class="grid g2">
+    <div class="card">
+      <label for="cin">104처럼 코드를 넣거나, 0.1uF처럼 값을 넣어 보세요<input id="cin" value="104" maxlength="9" autocomplete="off"></label>
+      <div class="row" id="cex"></div>
+      <div aria-live="polite"><div class="out" id="cout"></div><p id="chow"></p><p id="ctol"></p></div>
+      <p>단위가 작아질수록 숫자는 1,000배가 됩니다.<br><b>0.1µF = 100nF = 100,000pF</b></p>
+    </div>
+    <div class="card"><h3>자주 쓰는 값</h3><table><thead><tr><th>코드</th><th>µF</th><th>nF</th><th>pF</th></tr></thead><tbody id="captab"></tbody></table></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><div class="art" id="a-mlcc"></div><h3>칩콘덴서</h3><p>갈색 몸통에 <b>글자가 없습니다.</b> 손에서 섞이면 눈으로 구분할 수 없으니, 떨어진 부품은 다시 쓰지 않습니다.</p></div>
+    <div class="card"><div class="art" id="a-disc"></div><h3>리드 세라믹콘덴서</h3><p>104라고 적혀 있으면 0.1µF입니다. 방향이 없습니다.</p></div>
+    <div class="card"><h3>같은 104라도 다릅니다</h3><p><b>콘덴서 104</b>는 0.1µF<br><b>저항 104</b>는 100kΩ</p><p>읽는 방법은 같고 단위만 다릅니다. 콘덴서는 pF, 저항은 Ω으로 시작합니다.</p><h3>뒤 글자는 오차</h3><p>J ±5%, K ±10%, M ±20%</p></div>
+  </div>
+</section>
+
+<section id="reel">
+  <h2>릴 라벨: 크기, 값, 오차, 전압을 차례로 맞춥니다</h2>
+  <div class="grid g2">
+    <div class="card"><h3>저항 릴 예</h3><div class="reel">RC<mark>0603<sup>크기</sup></mark><mark>F<sup>오차</sup></mark>R-07<mark>10K<sup>값</sup></mark>L<br>QTY 5,000</div>
+      <dl><dt>0603</dt><dd>인치 크기. mm로 1608</dd><dt>F</dt><dd>오차 ±1%. J는 ±5%</dd><dt>10K</dt><dd>10kΩ. 4K7은 4.7kΩ, 97R6은 97.6Ω</dd></dl></div>
+    <div class="card"><h3>콘덴서 릴 예</h3><div class="reel">CL<mark>10<sup>크기</sup></mark>B<mark>104<sup>값</sup></mark><mark>K<sup>오차</sup></mark><mark>B<sup>전압</sup></mark>8NNNC<br>QTY 4,000</div>
+      <dl><dt>10</dt><dd>1608. 05는 1005, 21은 2012, 31은 3216</dd><dt>104</dt><dd>0.1µF</dd><dt>K</dt><dd>오차 ±10%</dd><dt>B</dt><dd>50V. A는 25V, O는 16V, P는 10V</dd></dl>
+      <p class="small muted">삼성전기 방식입니다. 글자의 뜻은 회사마다 다릅니다.</p></div>
+  </div>
+  <div class="card"><h3>릴을 바꿔 걸기 전 확인</h3><ol><li>지시서와 라벨의 <b>품번 전체</b>를 한 글자씩 맞춥니다.</li><li>크기를 맞춥니다. 인치인지 mm인지 봅니다.</li><li>값을 맞춥니다. 104와 0.1µF처럼 표기가 달라도 같은 값인지 봅니다.</li><li>오차와 전압(V) 또는 전력(W)을 맞춥니다.</li><li>하나라도 다르면 걸지 말고 관리자에게 확인합니다. 값이 같아도 임의로 대체하지 않습니다.</li></ol></div>
+</section>
+
+<section id="polar">
+  <h2>극성: 탄탈의 줄은 +, 전해의 줄은 −입니다</h2>
+  <div class="note"><b>줄의 뜻이 서로 반대입니다.</b> 탄탈콘덴서와 전해콘덴서를 거꾸로 꽂으면 터지거나 불이 날 수 있습니다. 전원을 넣기 전에 한 번 더 봅니다.</div>
+  <div class="grid g2" id="pcards"></div>
+  <div class="grid g2">
+    <div class="card"><h3>칩 탄탈 크기와 전압 글자</h3><table><thead><tr><th>케이스</th><th>mm 이름</th><th>길이 × 폭 × 높이</th></tr></thead><tbody id="ttab"></tbody></table>
+      <p><b>107C</b>는 100µF 16V입니다. 전압 글자는 J 6.3V, A 10V, C 16V, D 20V, E 25V, V 35V, T 50V입니다.</p><p class="small muted">높이는 대표값입니다. 케이스 글자와 전압 글자는 다른 뜻입니다.</p></div>
+    <div class="card"><h3>전해콘덴서 크기는 지름 × 높이</h3><table><thead><tr><th>값 · 전압</th><th>리드형 크기 예</th></tr></thead><tbody><tr><td>10µF 50V</td><td>5 × 11mm</td></tr><tr><td>47µF 25V</td><td>5 × 11mm</td></tr><tr><td>100µF 25V</td><td>6.3 × 11mm</td></tr><tr><td>220µF 25V</td><td>8 × 11.5mm</td></tr><tr><td>470µF 25V</td><td>10 × 16mm</td></tr><tr><td>1000µF 25V</td><td>12.5 × 20mm</td></tr></tbody></table>
+      <p>칩형은 지름 4, 5, 6.3, 8, 10mm가 흔합니다. 같은 값도 회사와 계열에 따라 크기가 다르니 지시서의 크기를 맞춥니다.</p><p><b>전해의 100은 그대로 100µF입니다.</b> 104처럼 0을 붙여 읽지 않습니다.</p></div>
+  </div>
+</section>
+
+<section id="led">
+  <h2>LED 저항 계산: 남는 전압을 저항이 맡습니다</h2>
+  <p class="prose">LED를 한 줄로 이으면 LED마다 Vf만큼 전압을 씁니다. Vf는 LED 1개가 쓰는 전압이고 LED 라벨이나 규격서에 있습니다. 전원에서 LED 전압을 모두 빼고 남은 전압을 저항이 맡습니다.</p>
+  <div class="card">
+    <div class="row" id="lmode"><button type="button" data-m="r" aria-pressed="true">전류를 넣고 저항값 구하기</button><button type="button" data-m="i" aria-pressed="false">저항을 고르고 전류 구하기</button></div>
+    <div class="row" style="gap:12px 28px"><div class="row"><b>전원</b><span class="row" id="lv"><button type="button" data-v="12" aria-pressed="true">12V</button><button type="button" data-v="24" aria-pressed="false">24V</button></span></div><div class="row"><b>한 줄의 LED</b><span class="row" id="ln"><button type="button" data-n="3" aria-pressed="true">3개</button><button type="button" data-n="4" aria-pressed="false">4개</button><button type="button" data-n="5" aria-pressed="false">5개</button><button type="button" data-n="6" aria-pressed="false">6개</button></span></div></div>
+    <div class="fields">
+      <label for="vf">LED 1개의 Vf (V)<input id="vf" inputmode="decimal" value="3.0" autocomplete="off"></label>
+      <label for="ma"><span id="mal">흘릴 전류 (mA)</span><input id="ma" inputmode="decimal" value="20" autocomplete="off"></label>
+      <label for="rr" id="rrl" hidden>저항값 (Ω)<input id="rr" inputmode="decimal" value="150" autocomplete="off"></label>
+      <label for="str">같은 줄의 수<input id="str" inputmode="numeric" value="1" autocomplete="off"></label>
+    </div>
+    <div class="row" id="rpick" hidden></div>
+    <div class="vbar" id="vbar" role="img"></div>
+    <div id="lout" aria-live="polite" class="grid"></div>
+  </div>
+  <div class="card"><h3 id="lth"></h3><div class="scroll"><table><thead><tr><th>LED 수</th><th>12V 전원</th><th>24V 전원</th></tr></thead><tbody id="ltab"></tbody></table></div>
+    <p class="small muted" id="ltn"></p></div>
+  <div class="grid g2">
+    <div class="card"><h3>손으로 계산하기</h3><ol><li>LED 전압: Vf × 개수</li><li>남는 전압: 전원 − LED 전압</li><li>저항(Ω): 남는 전압 ÷ 전류(A). 20mA는 0.02A</li><li>전류(A): 남는 전압 ÷ 저항(Ω)</li><li>저항 전력(W): 남는 전압 × 전류(A)</li></ol><p>12V, Vf 3.0V, 3개, 20mA이면 12 − 9 = 3V, 3 ÷ 0.02 = <b>150Ω</b>입니다.</p></div>
+    <div class="card"><h3>작업할 때</h3><ul><li>계산은 이해와 확인용입니다. 실제 부품은 지시서 값을 씁니다.</li><li>줄마다 저항을 하나씩 둡니다. 여러 줄이 저항 하나를 같이 쓰면 밝기와 전류가 고르지 않습니다.</li><li>LED도 극성이 있습니다. 한 개만 거꾸로여도 그 줄이 모두 꺼집니다.</li><li>정전류 드라이버를 쓰는 조명은 드라이버가 전류를 정하므로 이 계산을 쓰지 않습니다.</li></ul></div>
+  </div>
+</section>
+
+<section id="insert">
+  <h2>수삽 확인: 꽂고 나서 네 가지를 봅니다</h2>
+  <div class="grid g2">
+    <div class="card"><h3>납땜 전</h3><ol><li><b>자리</b>: 기판 글자(R1, C1, D1)와 지시서의 번호가 같은가</li><li><b>값</b>: 색띠나 글자가 지시서와 같은가</li><li><b>방향</b>: 극성 부품의 +와 −가 기판 표시와 맞는가</li><li><b>표시</b>: 꽂은 뒤에도 값과 극성 표시가 보이는가</li></ol><p>기판 글자는 R이 저항, C가 콘덴서, D가 다이오드, D나 DS가 LED입니다. 현장 기판에는 LED1처럼 인쇄된 것도 있습니다.</p></div>
+    <div class="card"><h3>IPC-A-610에서 찾아볼 항목</h3><table><thead><tr><th>확인할 것</th><th>항목 번호</th></tr></thead><tbody><tr><td>수삽 부품의 방향</td><td class="mono">7.1.1</td></tr><tr><td>다리가 나온 길이</td><td class="mono">7.3.3</td></tr><tr><td>구멍 속 납 채움</td><td class="mono">7.3.5.1</td></tr><tr><td>칩이 옆으로 벗어남</td><td class="mono">8.3.2.1</td></tr><tr><td>칩이 일어섬(툼스톤)</td><td class="mono">8.3.2.9.4</td></tr><tr><td>납땜 이상(냉납, 브리지 등)</td><td class="mono">5.2</td></tr></tbody></table>
+      <p class="small muted">IPC-A-610J(2024)의 공개 목차 번호입니다. 합격 수치는 제품 등급(1, 2, 3)에 따라 다르므로 회사가 정한 등급과 원문을 따릅니다. 납땜 모양은 <a href="../../electronics/01-fillet/">좋은 필렛 vs 불량 필렛</a>에서 연습합니다.</p></div>
+  </div>
+</section>
+
+<section id="bend">
+  <h2>다리 굽히기: 몸통에서 조금 띄우고 굽힙니다</h2>
+  <div class="grid g2">
+    <div class="card"><div class="art" id="a-bend"></div><p>몸통 바로 옆을 굽히면 몸통에 금이 갑니다. 몸통에서 <b>다리 굵기만큼, 최소 0.8mm</b> 띄우고 굽힙니다. 몸통은 두 구멍의 가운데에 둡니다.</p>
+      <table><thead><tr><th>다리 굵기</th><th>굽힘 안쪽 반지름</th></tr></thead><tbody><tr><td>0.8mm 이하</td><td>굵기의 1배 이상</td></tr><tr><td>0.8~1.2mm</td><td>1.5배 이상</td></tr><tr><td>1.2mm 초과</td><td>2배 이상</td></tr></tbody></table></div>
+    <div class="card"><h3>꽂을 때 지킬 것</h3><ul><li>콘덴서 다리 위쪽의 코팅은 구멍에 밀어 넣지 않습니다. 코팅과 납 사이에 틈이 보여야 합니다. 코팅을 잘라 내지도 않습니다.</li><li>다리를 눕혀 고정(클린치)할 때는 수직에서 15~45도로 굽히고, 동그란 랜드 밖으로 나가지 않게 합니다.</li><li>구멍 안쪽에 도금이 없는 단면 기판은 반드시 클린치합니다. 그 밖에는 지시서에 있을 때만 합니다.</li><li>칩콘덴서는 충격과 휨에 약합니다. 누르거나 기판을 휘지 않습니다.</li></ul><p class="small muted">IPC CID 학습 자료 정리본을 쉽게 풀어 쓴 내용입니다. 회사 작업 기준이 있으면 그 기준이 먼저입니다.</p></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>연습: 보고 바로 고르기</h2>
+  <div class="card">
+    <div class="row" id="qt"></div>
+    <div class="row" style="justify-content:space-between"><b id="qq"></b><span class="mono" id="qs" aria-live="polite"></span></div>
+    <div class="art" id="qart"></div>
+    <div id="qa"></div>
+    <p id="qw" aria-live="polite" style="min-height:3.3em"></p>
+    <div><button type="button" class="go" id="qn">다음 문제</button></div>
+  </div>
+  <p>작업대에 붙일 종이가 필요하면 <a href="cheatsheet.html">인쇄용 요약표(A4 2장)</a>를 쓰세요.</p>
+</section>
+
+<footer>크기와 정격은 Yageo(칩저항·리드저항), 삼성전기(칩콘덴서), AVX(탄탈), NIC(전해) 공개 자료를 참고한 대표값입니다. 회사와 계열에 따라 다르므로 실제 작업은 지시서와 부품 규격서를 따릅니다.</footer>
+</div>
+<script src="parts.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), W = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* 부품 한눈에 */
+$('lineup').innerHTML = [
+  ['band', art.axial([1, 0, 3, 10]), '리드 저항'], ['smd', art.chipR('103'), '칩저항'], ['cap', art.chipC(), '칩콘덴서'], ['cap', art.dipC(), '세라믹콘덴서'],
+  ['polar', art.tant(), '칩 탄탈콘덴서', 1], ['polar', art.dipT(), '리드 탄탈콘덴서', 1], ['polar', art.smdE(), '칩 전해콘덴서', 1], ['polar', art.dipE(), '리드 전해콘덴서', 1], ['polar', art.smdL(), '칩 LED', 1], ['polar', art.dipL(), '리드 LED', 1],
+].map(([h, a, n, p]) => `<a href="#${h}">${a}<b>${n}</b><span class="pol ${p ? 'y' : ''}">${p ? '방향 있음' : '방향 없음'}</span></a>`).join('');
+
+/* 색띠 */
+let bands = [1, 0, 3, 10];
+const roles = n => n === 4 ? ['첫째 숫자', '둘째 숫자', '0의 개수', '오차'] : ['첫째 숫자', '둘째 숫자', '셋째 숫자', '0의 개수', '오차'];
+function drawBandSel() {
+  const n = bands.length;
+  $('bsel').innerHTML = roles(n).map((r, k) => `<label for="b${k}">${r}<select id="b${k}">${COLORS.map((c, i) => (k < n - 2 ? c.d !== undefined : k === n - 2 ? true : c.t) ? `<option value="${i}" ${bands[k] === i ? 'selected' : ''}>${c.n}</option>` : '').join('')}</select></label>`).join('');
+  drawBand();
+}
+function drawBand() {
+  const v = bandValue(bands), ds = bands.slice(0, -2).map(i => COLORS[i].d).join('');
+  $('bart').innerHTML = art.axial(bands, '색띠 저항 ' + bands.map(i => COLORS[i].n).join(', '));
+  $('bout').innerHTML = `${fmtR(v.ohm)} <small>오차 ±${v.tol}%</small>`;
+  $('bhow').textContent = `${ds} ${v.mult < 0 ? (v.mult === -1 ? '나누기 10' : '나누기 100') : `뒤에 0을 ${v.mult}개`}, ${v.ohm.toLocaleString('ko-KR', { maximumFractionDigits: 3 })}Ω`;
+}
+$('bsel').addEventListener('change', e => { bands[+e.target.id.slice(1)] = +e.target.value; drawBand(); });
+$('bn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press($('bn'), b); bands = b.dataset.n === '4' ? [1, 0, 3, 10] : [1, 0, 0, 2, 1]; drawBandSel(); });
+drawBandSel();
+$('ctab').innerHTML = COLORS.map(c => `<tr><td><span class="sw" style="background:${c.c}"></span>${c.n}</td><td class="mono">${c.d ?? ''}</td><td>${c.m < 0 ? (c.m === -1 ? '÷10' : '÷100') : c.m + '개'}</td><td>${c.t ? '±' + c.t + '%' : ''}</td></tr>`).join('');
+
+/* 입력 예시 버튼 공통 */
+const examples = (box, inp, list) => { $(box).innerHTML = list.map(x => `<button type="button">${x}</button>`).join(''); $(box).addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') return; $(inp).value = e.target.textContent; $(inp).dispatchEvent(new Event('input')); }); };
+
+/* SMD 저항 */
+function drawSmd() {
+  const s = $('sin').value.trim().toUpperCase(), r = readSmdR(s);
+  $('sart').innerHTML = art.chipR(W(s || '?'));
+  $('sout').textContent = r ? (r.ohm ? fmtR(r.ohm) : '0Ω 점퍼') : '읽을 수 없음';
+  $('show').textContent = r ? r.how : '103, 1002, 4R7, 01C 같은 모양으로 넣어 주세요.';
+}
+$('sin').addEventListener('input', drawSmd); examples('sex', 'sin', ['151', '100', '472', '1002', '4R7', '000', '01C']); drawSmd();
+
+/* 크기 */
+$('chips').innerHTML = SIZES.map(s => `<div><i style="width:${s.l * 15}px;height:${s.w * 15}px"></i><span><b>${s.mm}</b><br>${s.inch}</span></div>`).join('');
+$('stab').innerHTML = SIZES.map(s => `<tr><td class="mono">${s.mm}</td><td class="mono">${s.inch}</td><td>${s.l.toFixed(1)} × ${s.w}mm</td><td>${s.pt}</td></tr>`).join('');
+
+/* 콘덴서 */
+function drawCap() {
+  const s = $('cin').value, r = readCap(s), typed = /[unpµμ]/i.test(s), code = r && capCode(r.pf);
+  $('cout').textContent = r ? (typed ? (code ? `코드 ${code}` : '숫자 3개 코드 없음') : fmtC(r.pf)) : '읽을 수 없음';
+  $('chow').textContent = r ? `${typed ? '' : r.how + ', '}${[1e6, 1e3, 1].map((k, i) => (+(r.pf / k).toPrecision(6)).toLocaleString('ko-KR', { maximumFractionDigits: 9 }) + ['µF', 'nF', 'pF'][i]).join(' = ')}` : '104, 104K, 4R7 또는 0.1uF, 100nF처럼 넣어 주세요.';
+  $('ctol').textContent = r?.tol ? '오차 ' + r.tol : '';
+}
+$('cin').addEventListener('input', drawCap); examples('cex', 'cin', ['104K', '103', '105', '220', '0.1uF', '10uF']); drawCap();
+$('captab').innerHTML = [10, 22, 100, 1e3, 1e4, 1e5, 1e6, 1e7].map(p => `<tr><td class="mono">${capCode(p)}</td><td>${p < 1e3 ? '' : p / 1e6}</td><td>${p < 1e3 ? '' : (p / 1e3).toLocaleString()}</td><td>${p.toLocaleString()}</td></tr>`).join('');
+$('a-mlcc').innerHTML = art.chipC(); $('a-disc').innerHTML = art.dipC();
+
+/* 극성 */
+const P = '<span class="plus">+</span>', M = '<span class="minus">−</span>';
+$('pcards').innerHTML = [
+  [art.tant(), '칩 탄탈', `줄이 있는 쪽이 ${P}입니다.`], [art.dipT(), '리드 탄탈', `+ 표시가 있는 다리가 ${P}이고, 보통 더 깁니다.`],
+  [art.smdE(), '칩 전해', `위의 검은 칠이 ${M}입니다. 받침 모서리가 깎인 쪽이 ${P}입니다.`], [art.dipE(), '리드 전해', `옆면의 줄이 ${M}입니다. 긴 다리가 ${P}, 짧은 다리가 ${M}입니다.`],
+  [art.smdL(), '칩 LED', `모서리가 깎이거나 점이 찍힌 쪽이 보통 ${M}입니다. 회사마다 다르니 규격서나 첫 견본으로 확인합니다.`], [art.dipL(), '리드 LED', `긴 다리가 ${P}, 몸통이 납작한 쪽이 ${M}입니다.`],
+].map(([a, n, t]) => `<div class="card"><div class="art">${a}</div><h3>${n}</h3><p>${t}</p></div>`).join('');
+$('ttab').innerHTML = TANT.map(t => `<tr><td class="mono">${t.k}</td><td class="mono">${t.mm}</td><td>${t.l.toFixed(1)} × ${t.w} × ${t.h}mm</td></tr>`).join('');
+
+$('a-bend').innerHTML = art.bend();
+
+/* LED 계산 */
+const L = Object.assign({ m: 'r', v: 12, n: 3, vf: '3.0', ma: '20', rr: '150', str: '1' }, store.get('parts-led'));
+const num = s => { const x = parseFloat(String(s).replace(',', '.')); return x > 0 ? x : NaN; };
+const f1 = x => x >= 100 ? x.toFixed(0) : x.toFixed(1).replace(/\.0$/, ''), f2 = x => String(+x.toFixed(2));
+const pw = w => w < 1 ? f1(w * 1000) + 'mW' : w.toFixed(2) + 'W';
+const sizeText = w => { const s = chipFor(w); return s ? `${s.mm} (${s.pt}) 이상` : '칩 1개로 부족'; };
+const stat = a => `<div class="stats">${a.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+function drawLed() {
+  const r = L.m === 'r', vf = num(L.vf), ma = num(L.ma), rr = num(L.rr), str = Math.max(1, Math.round(num(L.str) || 1));
+  for (const [id, k, v] of [['lmode', 'm', L.m], ['lv', 'v', L.v], ['ln', 'n', L.n]]) press($(id), $(id).querySelector(`[data-${k}="${v}"]`));
+  $('mal').textContent = r ? '흘릴 전류 (mA)' : 'LED 정격 전류 (mA)'; $('rrl').hidden = $('rpick').hidden = r;
+  const bad = !vf || !ma || (!r && !rr);
+  $('lth').textContent = bad ? '3개부터 6개까지 한눈에 보기' : r ? `한눈에 보기: Vf ${vf}V, ${ma}mA일 때 저항값` : `한눈에 보기: Vf ${vf}V, 저항 ${fmtR(rr)}일 때 전류`;
+  $('ltn').textContent = r ? '괄호 안은 계산값이고, 굵은 값은 그보다 크거나 같은 표준 저항(E24)입니다.' : '정격 전류를 넘으면 빨간색으로 표시합니다.';
+  if (bad) { $('vbar').innerHTML = ''; $('ltab').innerHTML = ''; $('lout').innerHTML = '<p class="msg bad"><b>빈칸이 있습니다.</b> Vf, 전류, 저항을 0보다 큰 숫자로 넣어 주세요.</p>'; return; }
+  $('ltab').innerHTML = [3, 4, 5, 6].map(n => `<tr><td>${n}개</td>${[12, 24].map(v => {
+    const q = r ? ledR(v, n, vf, ma) : ledI(v, n, vf, rr); if (!(q.vr > 0)) return '<td class="muted">전압 부족</td>';
+    return r ? `<td><b>${fmtR(nextE24(q.r))}</b> (${f1(q.r)}Ω)</td>` : `<td ${q.ma > ma * 1.001 ? 'style="color:var(--bad);font-weight:700"' : ''}>${f1(q.ma)}mA</td>`; }).join('')}</tr>`).join('');
+  const sum = L.n * vf, vr = +(L.v - sum).toFixed(6);
+  if (!(vr > 0)) {
+    $('vbar').innerHTML = `<div style="flex:1;background:#b93226;color:#fff">LED ${L.n}개에 ${f2(sum)}V 필요, 전원은 ${L.v}V</div>`; $('vbar').setAttribute('aria-label', '전압 부족');
+    const max = Math.ceil(L.v / vf - 1e-9) - 1;
+    $('lout').innerHTML = `<p class="msg bad"><b>이 조합은 저항으로 맞출 수 없습니다.</b> 남는 전압이 없어 정상 전류를 흘릴 수 없습니다. ${max >= 1 ? `한 줄의 LED를 ${max}개 이하로 줄이거나` : ''} ${L.v === 12 ? '24V 전원을 씁니다.' : '더 높은 전원을 씁니다.'}</p>`; return;
+  }
+  $('vbar').innerHTML = Array(L.n).fill(`<div style="flex:${vf}">LED<br>${f2(vf)}V</div>`).join('') + `<div class="r" style="flex:${vr}">${vr / L.v > .12 ? '저항<br>' : ''}${f2(vr)}V</div>`;
+  $('vbar').setAttribute('aria-label', `전원 ${L.v}V 중 LED ${f2(sum)}V, 저항 ${f2(vr)}V`);
+  const R = r ? nextE24(vr / ma * 1000) : rr, I = vr / R, w = vr * I, up = (L.v * 1.05 - sum) / R * 1000;
+  let h = stat(r ? [['쓸 저항(표준값)', fmtR(R)], ['이때 전류', f1(I * 1000) + 'mA'], ['저항이 쓰는 전력', pw(w)], ['칩저항 크기', sizeText(w)]] : [['LED에 흐르는 전류', f1(I * 1000) + 'mA'], ['저항이 쓰는 전력', pw(w)], ['칩저항 크기', sizeText(w)]]);
+  h += `<p>${L.v}V − (${f2(vf)}V × ${L.n}개) = ${f2(vr)}V, ${r ? `${f2(vr)}V ÷ ${+(ma / 1000).toPrecision(4)}A = <b>${f1(vr / ma * 1000)}Ω</b>` : `${f2(vr)}V ÷ ${rr}Ω = <b>${+I.toPrecision(3)}A</b>`}${str > 1 ? `<br>${str}줄이면 저항도 ${str}개이고, 전원은 모두 ${f1(I * 1000 * str)}mA를 냅니다.` : ''}</p>`;
+  if (!r && I * 1000 > ma * 1.001) h += `<p class="msg bad"><b>정격 전류를 넘습니다.</b> ${fmtR(nextE24(vr / ma * 1000))} 이상의 저항이 필요합니다.</p>`;
+  h += vr < L.v * .15 ? `<p class="msg bad"><b>남는 전압이 너무 작습니다.</b> 전원이 5%만 높아져도 전류가 ${f1(I * 1000)}mA에서 ${f1(up)}mA로 바뀝니다. LED 수를 줄이는 편이 안전합니다.</p>` : `<p class="small muted">전원이 5% 높아지면 전류는 ${f1(up)}mA가 됩니다. 칩저항 크기는 전력의 2배 이상 여유를 둔 것입니다.</p>`;
+  $('lout').innerHTML = h; store.set('parts-led', L);
+}
+for (const [id, k] of [['lmode', 'm'], ['lv', 'v'], ['ln', 'n']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; L[k] = k === 'm' ? b.dataset.m : +b.dataset[k]; drawLed(); });
+for (const k of ['vf', 'ma', 'rr', 'str']) { $(k).value = L[k]; $(k).addEventListener('input', () => { L[k] = $(k).value; drawLed(); }); }
+$('rpick').innerHTML = [47, 68, 100, 150, 220, 330, 470, 1000].map(x => `<button type="button" data-r="${x}">${fmtR(x)}</button>`).join('');
+$('rpick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('rr').value = L.rr = b.dataset.r; drawLed(); } });
+drawLed();
+
+/* 연습 */
+const pick = a => a[Math.floor(Math.random() * a.length)], shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const VAL = [10, 15, 22, 33, 47, 68], near = (v, f) => shuffle([v / 100, v / 10, v * 10, v * 100].filter(x => x >= 1 && x <= 1e7)).slice(0, 3).map(f);
+const make = {
+  band() { const o = pick(VAL) * 10 ** pick([1, 2, 3, 4]), b = bandsFor(o, pick([4, 5])); return { q: '이 저항은 몇 Ω입니까?', a: art.axial(b, '문제: ' + b.map(i => COLORS[i].n).join(', ')), r: fmtR(o), w: near(o, fmtR), y: `${b.map(i => COLORS[i].n).join('·')}: ${bandValue(b).digits} 뒤에 0을 ${bandValue(b).mult}개 붙입니다.` }; },
+  smd() { const d = pick(VAL), z = pick([0, 1, 2, 3, 4]), four = Math.random() < .5, c = four ? `${d}0${z}` : `${d}${z}`, o = readSmdR(c).ohm; return { q: '이 칩저항은 몇 Ω입니까?', a: art.chipR(c), r: fmtR(o), w: near(o, fmtR), y: readSmdR(c).how }; },
+  cap() { const p = pick([10, 22, 47]) * 10 ** pick([2, 3, 4, 5]), c = capCode(p); return Math.random() < .5 ? { q: '이 콘덴서의 값은?', a: art.dipC(c), r: fmtC(p), w: near(p, fmtC), y: readCap(c).how } : { q: `지시서에 ${fmtC(p)}이라고 적혀 있습니다. 어느 것입니까?`, a: '', r: c, w: near(p, capCode), y: `${c}은 ${readCap(c).how}` }; },
+  reel() {
+    const s = pick(SIZES.slice(1, 5)), i = SIZES.indexOf(s), o = pick([10, 22, 47]) * 10 ** pick([1, 2, 3]), isC = Math.random() < .5, pf = o * 100;
+    const lab = (z, v, t) => isC ? `MLCC ${z.inch}<br>${capCode(v)}${t} 50V` : `RES ${z.inch}<br>${fmtR(v).replace('Ω', '').replace('k', 'K') + (v < 1e3 ? 'R' : '')} ${t}`;
+    const v = isC ? pf : o, t = isC ? 'K' : 'F', t2 = isC ? 'M' : 'J', box = x => `<div class="reel">${x}</div>`;
+    return { q: `지시서: ${isC ? '칩콘덴서' : '칩저항'} ${s.mm}(mm), ${isC ? fmtC(v) + ', ±10%, 50V' : fmtR(v) + ', ±1%'}. 어느 릴입니까? (라벨 크기는 인치)`, a: '', r: box(lab(s, v, t)), w: [lab(SIZES[i + 1], v, t), lab(s, v * 10, t), lab(s, v, t2)].map(box), y: `${s.mm}은 인치로 ${s.inch}입니다. ${isC ? `${fmtC(v)}은 ${capCode(v)}, ±10%는 K, ±20%는 M` : '±1%는 F, ±5%는 J'}입니다.` };
+  },
+  polar() { const [a, q, r, y] = pick([[art.tant(), '줄이 있는 왼쪽은?', '+ (플러스)', '칩 탄탈의 줄은 +입니다.'], [art.smdE(), '검은 칠이 있는 오른쪽은?', '− (마이너스)', '칩 전해의 검은 칠은 −입니다.'], [art.dipE(), '흰 줄이 있는 오른쪽 다리는?', '− (마이너스)', '리드 전해의 줄과 짧은 다리는 −입니다.'], [art.dipT(), '+ 표시가 있는 긴 다리는?', '+ (플러스)', '리드 탄탈은 + 표시가 있는 다리가 +입니다.'], [art.dipL(), 'LED의 긴 다리는?', '+ (플러스)', 'LED의 긴 다리는 +, 납작한 쪽은 −입니다.'], [art.chipR('472'), '칩저항을 거꾸로 놓으면?', '상관없음', '저항은 방향이 없습니다.']]); return { q, a, r, w: ['+ (플러스)', '− (마이너스)', '상관없음'].filter(x => x !== r), y }; },
+};
+const QT = { all: '섞어서', band: '색띠', smd: 'SMD 저항', cap: '콘덴서', reel: '릴 고르기', polar: '극성' };
+let qt = 'all', good = 0, tot = 0, cur, done;
+$('qt').innerHTML = Object.entries(QT).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === qt}">${v}</button>`).join('');
+const score = () => { $('qs').textContent = `맞힘 ${good} / ${tot}`; };
+function next() {
+  cur = make[qt === 'all' ? pick(Object.keys(make)) : qt](); done = false;
+  $('qq').textContent = cur.q; $('qart').hidden = !cur.a; $('qart').innerHTML = cur.a; $('qw').textContent = '';
+  $('qa').innerHTML = shuffle([cur.r, ...cur.w]).map(o => `<button type="button" ${o === cur.r ? 'data-r' : ''}>${o}</button>`).join(''); score();
+}
+$('qa').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || done) return; done = true; tot++;
+  const ok = 'r' in b.dataset; if (ok) good++; else b.dataset.s = 'wrong';
+  $('qa').querySelector('[data-r]').dataset.s = 'right'; $('qw').textContent = (ok ? '맞았습니다. ' : '다시 봅시다. ') + cur.y; score();
+});
+$('qt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press($('qt'), b); qt = b.dataset.k; good = tot = 0; next(); });
+$('qn').addEventListener('click', next); next();
+}
+</script>
+</body></html>
