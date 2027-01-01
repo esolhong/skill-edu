@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전자부품 읽기 요약표 | 일렉트레이너 홍반장</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+<style>
+/* A4 세로 2장. 작업대에 붙이는 종이라 항상 흰 바탕 */
+@page{size:A4;margin:0}
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#d8dcda;color:#111;font:10.5pt/1.45 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:210mm;margin:0 auto;padding:12px;font-size:15px}
+.sheet{width:210mm;height:297mm;margin:0 auto 12px;background:#fff;padding:11mm 12mm;display:flex;flex-direction:column;gap:5mm;overflow:hidden}
+h1{font-size:19pt;margin:0;border-bottom:1.2mm solid #f2c230;padding-bottom:2mm;line-height:1.25}h2{font-size:13pt;margin:0 0 1.5mm}p{margin:1mm 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+table{border-collapse:collapse;width:100%}td,th{border:.25mm solid #777;padding:.7mm 2mm;text-align:left}th{background:#eee;font-size:9.5pt}
+.sw{display:inline-block;width:9mm;height:4mm;border:.2mm solid #555;vertical-align:-.7mm;margin-right:2mm}
+#l td{line-height:1.3}.b{font-weight:700;font-size:12pt}.warn{background:#ffe38a;padding:2mm 3mm;font-weight:700;margin:0}
+.pol{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;text-align:center;line-height:1.35}.pol svg{height:23mm;max-width:100%}
+.real{display:flex;gap:5mm;align-items:flex-end;flex-wrap:wrap}.real div{text-align:center;font-size:8.5pt;line-height:1.2}.real svg{display:block;margin:0 auto 1mm}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;break-after:page}.sheet:last-of-type{break-after:auto}}
+</style></head><body>
+<div class="bar"><a href="index.html">← 전자부품 읽기</a> · A4, 배율 100%로 인쇄하세요.</div>
+<div class="sheet">
+  <h1>저항 읽기</h1>
+  <div class="two">
+    <div><h2>색띠</h2><table><thead><tr><th>색</th><th>숫자</th><th>0의 개수</th><th>오차</th></tr></thead><tbody id="c"></tbody></table></div>
+    <div><h2>읽는 순서</h2><div id="b4"></div><p><b>4색</b>: 숫자 · 숫자 · 0의 개수 · 오차<br>갈 검 주 금 = 10 + 0 세 개 = <b>10kΩ</b></p><div id="b5"></div><p><b>5색</b>: 숫자 · 숫자 · 숫자 · 0의 개수 · 오차<br>갈 검 검 빨 갈 = 100 + 0 두 개 = <b>10kΩ</b></p><p>금색·은색, 또는 간격이 넓은 띠를 오른쪽에 둡니다.</p></div>
+  </div>
+  <div class="two">
+    <div><h2>SMD 저항 글자</h2><table><tbody id="s"></tbody></table><p class="warn">100은 10Ω입니다. 100Ω은 101 또는 1000.</p></div>
+    <div><h2>칩 크기 (저항·콘덴서 공통)</h2><table><thead><tr><th>mm</th><th>인치</th><th>길이 × 폭</th><th>저항 전력</th></tr></thead><tbody id="z"></tbody></table></div>
+  </div>
+  <div><h2>실제 크기</h2><div class="real" id="real"></div><p>자로 재어 위 선이 50mm이면 실제 크기로 인쇄된 것입니다.</p></div>
+  <p class="warn">인치 0603 = mm 1608입니다. mm 0603은 훨씬 작은 다른 부품입니다.</p>
+</div>
+<div class="sheet">
+  <h1>콘덴서·극성·LED</h1>
+  <div class="two">
+    <div><h2>콘덴서 코드</h2><table><thead><tr><th>코드</th><th>값</th><th>다른 표기</th></tr></thead><tbody id="k"></tbody></table></div>
+    <div><h2>릴 라벨 확인 순서</h2><ol style="margin:0;padding-left:6mm"><li>품번 전체를 한 글자씩</li><li>크기 (인치인지 mm인지)</li><li>값 (104 = 0.1µF)</li><li>오차와 전압 또는 전력</li></ol><p><b>오차</b>: F ±1%, J ±5%, K ±10%, M ±20%</p><p><b>탄탈 전압 글자</b>: J 6.3V, A 10V, C 16V, D 20V, E 25V, V 35V, T 50V</p><p><b>탄탈 크기</b>: A 3216, B 3528, C 6032, D 7343</p><p>하나라도 다르면 관리자에게 확인합니다.</p></div>
+  </div>
+  <div><h2>극성</h2><div class="pol" id="p"></div><p class="warn" style="margin-top:2mm">탄탈의 줄은 +, 전해의 줄은 −. 서로 반대입니다.</p></div>
+  <div><h2>LED 저항</h2><p class="b">저항(Ω) = (전원 V − Vf × LED 수) ÷ 전류(A)<br>전류(A) = (전원 V − Vf × LED 수) ÷ 저항(Ω)</p>
+    <p><b>전류는 정격의 70% 이하로 씁니다.</b> 3파이(정격 20mA) 14mA, 5파이(정격 50mA) 35mA, 2835(정격 150mA)는 열 때문에 보통 40mA 이하입니다. 아래 표는 2835를 40mA로 쓸 때의 표준 저항과 저항 크기입니다. “부족”은 전압이 모자라 저항으로 맞출 수 없는 조합이고, *는 남는 전압이 작아 전류가 흔들리기 쉬운 조합입니다. “1개로 부족”은 열이 많아 칩저항 1개로는 안 되는 조합입니다.</p>
+    <table style="margin-top:2mm"><thead><tr><th rowspan="2">LED 수</th><th colspan="2">Vf 2.8V</th><th colspan="2">Vf 3.0V</th><th colspan="2">Vf 3.2V</th><th colspan="2">우리 LED Vf ____V</th></tr><tr><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th><th>12V</th><th>24V</th></tr></thead><tbody id="l"></tbody></table></div>
+  <p style="margin-top:auto;font-size:8.5pt;color:#444">일렉트레이너 홍반장 · 크기와 정격은 대표값입니다. 실제 작업은 작업지시서와 부품 규격서를 따릅니다.</p>
+</div>
+<script src="parts.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), tr = a => `<tr>${a.map(x => `<td>${x}</td>`).join('')}</tr>`;
+$('c').innerHTML = COLORS.map(c => tr([`<span class="sw" style="background:${c.c}"></span>${c.n}`, c.d ?? '', c.m < 0 ? (c.m === -1 ? '÷10' : '÷100') : c.m + '개', c.t ? `±${c.t}%` : ''])).join('');
+$('b4').innerHTML = art.axial([1, 0, 3, 10]); $('b5').innerHTML = art.axial([1, 0, 0, 2, 1]);
+for (const i of ['b4', 'b5']) $(i).firstChild.style.cssText = 'height:19mm;display:block';
+$('s').innerHTML = ['103', '1002', '472', '101', '4R7', '000', '01C'].map(x => { const r = readSmdR(x); return tr([`<b>${x}</b>`, r.ohm ? fmtR(r.ohm) : '0Ω 점퍼']); }).join('');
+$('z').innerHTML = SIZES.map(s => tr([`<b>${s.mm}</b>`, s.inch, `${s.l.toFixed(1)} × ${s.w}`, s.pt])).join('');
+$('real').innerHTML = SIZES.map(s => `<div><svg width="${s.l}mm" height="${s.w}mm" viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#1b1c1f"/></svg>${s.mm}</div>`).join('') + '<div><svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.15 0V3M49.850 0V3M0 1.500H50" stroke="#111" stroke-width=".3"/></svg>50mm</div>';
+$('k').innerHTML = [[10, ''], [100, ''], [1e3, '0.001µF'], [1e4, '0.01µF'], [1e5, '100nF'], [1e6, '1000nF'], [1e7, '칩·탄탈 공통'], [1e8, '탄탈 107C = 16V']].map(([p, o]) => tr([`<b>${capCode(p)}</b>`, fmtC(p), o])).join('');
+$('p').innerHTML = [[pol.tant(), '칩 탄탈', '줄이 +'], [pol.dipT(), '리드 탄탈', '+ 표시가 +'], [pol.smdE(), '칩 전해', '검은 칠이 −'], [pol.dipE(), '리드 전해', '줄이 −<br>긴 다리 +'], [pol.dipL(), '리드 LED', '긴 다리 +<br>납작한 쪽 −'], [pol.smdL(), '칩 LED', '깎인 쪽 보통 −<br>규격서 확인']].map(([a, n, t]) => `<div>${a}<br>${n}<br><b>${t}</b></div>`).join('');
+$('l').innerHTML = [3, 4, 5, 6].map(n => tr([`<b>${n}개</b>`, ...[2.8, 3, 3.2].flatMap(vf => [12, 24].map(v => { const q = ledR(v, n, vf, 40); if (!q.r) return '부족'; const R = nextE24(q.r), w = q.vr * q.vr / R, s = SIZES.find(s => s.p >= 0.25 && s.p >= w * 2); return `<b>${fmtR(R)}</b>${q.vr < v * .15 ? '*' : ''}<br>${s ? s.mm : '1개로 부족'}`; })), '', ''])).join('');
+}
+</script>
+</body></html>
