@@ -30,7 +30,7 @@ nav.toc a:hover{background:var(--mat)}
 .lineup a:hover{background:var(--panel)}.lineup svg{height:88px;max-width:100%}.lineup b{font-size:16px}
 .pol{font-size:13px;font-weight:700;padding:2px 9px;border-radius:3px;background:var(--panel);color:var(--fg);border:1px solid var(--line)}.pol.y{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.art{background:var(--mat);border-radius:6px;padding:16px;display:flex;justify-content:center;align-items:center}.art svg{width:100%;max-width:340px;max-height:190px}
+.art{background:var(--mat);border-radius:6px;padding:16px;display:flex;justify-content:center;align-items:center}.art svg{width:100%;max-width:340px;max-height:200px}
 .out{font-family:var(--m);font-weight:700;font-size:34px;line-height:1.2}.out small{font-family:var(--f);font-size:17px}
 .note{background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:14px 18px}
 label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
@@ -242,7 +242,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 /* 부품 한눈에 */
 $('lineup').innerHTML = [
   ['band', art.axial([1, 0, 3, 10]), '리드 저항'], ['smd', art.chipR('103'), '칩저항'], ['cap', art.chipC(), '칩콘덴서'], ['cap', art.dipC(), '세라믹콘덴서'],
-  ['polar', art.tant(), '칩 탄탈콘덴서', 1], ['polar', art.dipT(), '리드 탄탈콘덴서', 1], ['polar', art.smdE(), '칩 전해콘덴서', 1], ['polar', art.dipE(), '리드 전해콘덴서', 1], ['polar', art.smdL(), '칩 LED', 1], ['polar', art.dipL(), '리드 LED', 1],
+  ['polar', pol.tant(), '칩 탄탈콘덴서', 1], ['polar', pol.dipT(), '리드 탄탈콘덴서', 1], ['polar', pol.smdE(), '칩 전해콘덴서', 1], ['polar', pol.dipE(), '리드 전해콘덴서', 1], ['polar', pol.smdL(), '칩 LED', 1], ['polar', pol.dipL(), '리드 LED', 1],
 ].map(([h, a, n, p]) => `<a href="#${h}">${a}<b>${n}</b><span class="pol ${p ? 'y' : ''}">${p ? '방향 있음' : '방향 없음'}</span></a>`).join('');
 
 /* 색띠 */
@@ -304,9 +304,9 @@ $('a-mlcc').innerHTML = art.chipC(); $('a-disc').innerHTML = art.dipC();
 /* 극성 */
 const P = '<span class="plus">+</span>', M = '<span class="minus">−</span>';
 $('pcards').innerHTML = [
-  [art.tant(), '칩 탄탈', `줄이 있는 쪽이 ${P}입니다.`], [art.dipT(), '리드 탄탈', `+ 표시가 있는 다리가 ${P}이고, 보통 더 깁니다.`],
-  [art.smdE(), '칩 전해', `위의 검은 칠이 ${M}입니다. 받침 모서리가 깎인 쪽이 ${P}입니다.`], [art.dipE(), '리드 전해', `옆면의 줄이 ${M}입니다. 긴 다리가 ${P}, 짧은 다리가 ${M}입니다.`],
-  [art.smdL(), '칩 LED', `모서리가 깎이거나 점이 찍힌 쪽이 보통 ${M}입니다. 회사마다 다르니 규격서나 첫 견본으로 확인합니다.`], [art.dipL(), '리드 LED', `긴 다리가 ${P}, 몸통이 납작한 쪽이 ${M}입니다.`],
+  [pol.tant(), '칩 탄탈', `줄이 있는 쪽이 ${P}입니다.`], [pol.dipT(), '리드 탄탈', `+ 표시가 있는 다리가 ${P}이고, 보통 더 깁니다.`],
+  [pol.smdE(), '칩 전해', `위의 검은 칠이 ${M}입니다. 받침 모서리가 깎인 쪽이 ${P}입니다.`], [pol.dipE(), '리드 전해', `옆면의 줄이 ${M}입니다. 긴 다리가 ${P}, 짧은 다리가 ${M}입니다.`],
+  [pol.smdL(), '칩 LED', `모서리가 깎이거나 점이 찍힌 쪽이 보통 ${M}입니다. 그림의 표시는 흔한 예이고 회사마다 다르니 규격서나 첫 견본으로 확인합니다.`], [pol.dipL(), '리드 LED', `긴 다리가 ${P}, 몸통이 납작한 쪽이 ${M}입니다.`],
 ].map(([a, n, t]) => `<div class="card"><div class="art">${a}</div><h3>${n}</h3><p>${t}</p></div>`).join('');
 $('ttab').innerHTML = TANT.map(t => `<tr><td class="mono">${t.k}</td><td class="mono">${t.mm}</td><td>${t.l.toFixed(1)} × ${t.w} × ${t.h}mm</td></tr>`).join('');
 

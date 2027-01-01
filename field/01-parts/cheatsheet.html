@@ -14,7 +14,7 @@ h1{font-size:19pt;margin:0;border-bottom:1.2mm solid #f2c230;padding-bottom:2mm;
 table{border-collapse:collapse;width:100%}td,th{border:.25mm solid #777;padding:.7mm 2mm;text-align:left}th{background:#eee;font-size:9.5pt}
 .sw{display:inline-block;width:9mm;height:4mm;border:.2mm solid #555;vertical-align:-.7mm;margin-right:2mm}
 .b{font-weight:700;font-size:12pt}.warn{background:#ffe38a;padding:2mm 3mm;font-weight:700;margin:0}
-.pol{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;text-align:center;line-height:1.35}.pol svg{height:24mm;max-width:100%}
+.pol{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;text-align:center;line-height:1.35}.pol svg{height:27mm;max-width:100%}
 .real{display:flex;gap:5mm;align-items:flex-end;flex-wrap:wrap}.real div{text-align:center;font-size:8.5pt;line-height:1.2}.real svg{display:block;margin:0 auto 1mm}
 @media print{body{background:#fff}.bar{display:none}.sheet{margin:0;break-after:page}.sheet:last-of-type{break-after:auto}}
 </style></head><body>
@@ -55,7 +55,7 @@ $('s').innerHTML = ['103', '1002', '472', '101', '4R7', '000', '01C'].map(x => {
 $('z').innerHTML = SIZES.map(s => tr([`<b>${s.mm}</b>`, s.inch, `${s.l.toFixed(1)} × ${s.w}`, s.pt])).join('');
 $('real').innerHTML = SIZES.map(s => `<div><svg width="${s.l}mm" height="${s.w}mm" viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#1b1c1f"/></svg>${s.mm}</div>`).join('') + '<div><svg width="50mm" height="3mm" viewBox="0 0 50 3"><path d="M.15 0V3M49.850 0V3M0 1.500H50" stroke="#111" stroke-width=".3"/></svg>50mm</div>';
 $('k').innerHTML = [[10, ''], [100, ''], [1e3, '0.001µF'], [1e4, '0.01µF'], [1e5, '100nF'], [1e6, '1000nF'], [1e7, '칩·탄탈 공통'], [1e8, '탄탈 107C = 16V']].map(([p, o]) => tr([`<b>${capCode(p)}</b>`, fmtC(p), o])).join('');
-$('p').innerHTML = [[art.tant(), '칩 탄탈', '줄이 +'], [art.dipT(), '리드 탄탈', '+ 표시가 +'], [art.smdE(), '칩 전해', '검은 칠이 −'], [art.dipE(), '리드 전해', '줄이 −<br>긴 다리 +'], [art.dipL(), '리드 LED', '긴 다리 +<br>납작한 쪽 −'], [art.smdL(), '칩 LED', '깎인 쪽 보통 −<br>규격서 확인']].map(([a, n, t]) => `<div>${a}<br>${n}<br><b>${t}</b></div>`).join('');
+$('p').innerHTML = [[pol.tant(), '칩 탄탈', '줄이 +'], [pol.dipT(), '리드 탄탈', '+ 표시가 +'], [pol.smdE(), '칩 전해', '검은 칠이 −'], [pol.dipE(), '리드 전해', '줄이 −<br>긴 다리 +'], [pol.dipL(), '리드 LED', '긴 다리 +<br>납작한 쪽 −'], [pol.smdL(), '칩 LED', '깎인 쪽 보통 −<br>규격서 확인']].map(([a, n, t]) => `<div>${a}<br>${n}<br><b>${t}</b></div>`).join('');
 $('l').innerHTML = [3, 4, 5, 6].map(n => tr([`<b>${n}개</b>`, ...[2, 3, 3.2].flatMap(vf => [12, 24].map(v => { const q = ledR(v, n, vf, 20); return q.r ? fmtR(nextE24(q.r)) + (q.vr < v * .15 ? '*' : '') : '부족'; })), '', ''])).join('');
 }
 </script>

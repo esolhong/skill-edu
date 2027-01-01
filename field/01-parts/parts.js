@@ -123,6 +123,17 @@ const art = {
   dipT: () => svg(130, 190, `<path d="M45 100V186" stroke="${LEAD}" stroke-width="5"/><path d="M85 100V160" stroke="${LEAD}" stroke-width="5"/><path d="M65 12C100 12 114 46 108 78C104 106 90 122 65 122C40 122 26 106 22 78C16 46 30 12 65 12Z" fill="#dd9a2b" stroke="#0004"/>${T(66, 58, '10', 24, '#3a2208')}${T(66, 82, '25V', 18, '#3a2208')}${T(42, 106, '+', 28, '#3a2208')}`, '리드 탄탈콘덴서. +표시와 긴 다리가 플러스'),
   dipC: (code = '104') => svg(130, 190, `<path d="M45 90V180M85 90V180" stroke="${LEAD}" stroke-width="5"/><ellipse cx="65" cy="66" rx="48" ry="46" fill="#d9772f" stroke="#0004"/>${T(65, 76, code, 30, '#2b1405')}`, `세라믹콘덴서 ${code}`),
   smdL: () => svg(160, 110, `<rect x="4" y="22" width="152" height="66" fill="#c6cbcf"/><path d="M18 8H142V102H32L18 88Z" fill="#f4f4ef" stroke="#0005"/><rect x="36" y="22" width="90" height="66" rx="12" fill="#f3cf3b"/>`, '칩 LED. 모서리가 깎인 표시가 있음'),
-  dipL: () => svg(130, 190, `<path d="M48 110V186" stroke="${LEAD}" stroke-width="5"/><path d="M84 110V160" stroke="${LEAD}" stroke-width="5"/><path d="M34 100V46A31 34 0 0 1 96 46V100Z" fill="#e2362c"/><path d="M28 98H100V114H28Z" fill="#b92a22"/>`, '리드 LED. 긴 다리가 플러스, 납작한 면이 마이너스'),
+  dipL: () => svg(130, 190, `<path d="M48 110V186" stroke="${LEAD}" stroke-width="5"/><path d="M84 110V160" stroke="${LEAD}" stroke-width="5"/><path d="M34 100V46A31 34 0 0 1 96 46V100Z" fill="#e2362c"/><path d="M25 98H96V114H25Z" fill="#b92a22"/>`, '리드 LED. 긴 다리가 플러스, 납작한 면이 마이너스'),
+};
+/* 극성 그림에 +(빨강)와 −(파랑) 표시를 붙인다. 연습 문제에는 답이 보이므로 붙이지 않은 art를 쓴다 */
+const badge = (x, y, plus) => `<circle cx="${x}" cy="${y}" r="15" fill="${plus ? '#c62f22' : '#2458b8'}" stroke="#fff" stroke-width="2"/><path d="M${x - 8} ${y}H${x + 8}${plus ? `M${x} ${y - 8}V${y + 8}` : ''}" stroke="#fff" stroke-width="4.5"/>`;
+const withPol = (s, box, plus, minus) => s.replace(/viewBox="[^"]*"/, `viewBox="${box}"`).replace('</svg>', badge(...plus, true) + badge(...minus, false) + '</svg>');
+const pol = {
+  tant: () => withPol(art.tant(), '-36 0 232 90', [-18, 45], [178, 45]),
+  smdE: () => withPol(art.smdE(), '-36 0 232 130', [-18, 65], [178, 65]),
+  smdL: () => withPol(art.smdL(), '-36 0 232 110', [178, 55], [-18, 55]),
+  dipT: () => withPol(art.dipT(), '0 0 130 222', [45, 204], [85, 180]),
+  dipE: () => withPol(art.dipE(), '0 0 130 222', [45, 204], [85, 180]),
+  dipL: () => withPol(art.dipL(), '0 0 130 222', [48, 204], [84, 180]),
 };
 if (typeof module !== 'undefined') module.exports = { COLORS, E96, SIZES, bandValue, bandsFor, readOhm, exactBands, readSmdR, readCap, capCode, nextE24, ledR, ledI, chipFor, fmtR, fmtC };
