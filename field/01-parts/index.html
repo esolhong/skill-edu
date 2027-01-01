@@ -74,10 +74,11 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="card">
     <div class="row" id="lmode"><button type="button" data-m="r" aria-pressed="true">전류를 넣고 저항값 구하기</button><button type="button" data-m="i" aria-pressed="false">저항을 고르고 전류 구하기</button></div>
     <div class="row" style="gap:12px 28px"><div class="row"><b>전원</b><span class="row" id="lv"><button type="button" data-v="12" aria-pressed="true">12V</button><button type="button" data-v="24" aria-pressed="false">24V</button></span></div><div class="row"><b>한 줄의 LED</b><span class="row" id="ln"><button type="button" data-n="3" aria-pressed="true">3개</button><button type="button" data-n="4" aria-pressed="false">4개</button><button type="button" data-n="5" aria-pressed="false">5개</button><button type="button" data-n="6" aria-pressed="false">6개</button></span></div></div>
-    <div class="row" style="gap:12px 28px"><div class="row"><b>LED 종류</b><span class="row" id="lk"><button type="button" data-led="2835">2835</button><button type="button" data-led="x">그 외</button></span></div><div class="row"><b>저항 크기</b><span class="row" id="lz"></span></div></div>
+    <div class="row" style="gap:12px 28px"><div class="row"><b>LED 종류</b><span class="row" id="lk"><button type="button" data-led="3">3파이</button><button type="button" data-led="5">5파이</button><button type="button" data-led="2835">2835</button><button type="button" data-led="x">직접 입력</button></span></div><div class="row"><b>저항 크기</b><span class="row" id="lz"></span></div></div>
+    <p id="lhint" class="small"></p>
     <div class="fields">
       <label for="vf">LED 1개의 Vf (V)<input id="vf" inputmode="decimal" value="3.0" autocomplete="off"></label>
-      <label for="ma"><span id="mal">흘릴 전류 (mA)</span><input id="ma" inputmode="decimal" value="20" autocomplete="off"></label>
+      <label for="ma" id="mab"><span id="mal">흘릴 전류 (mA)</span><input id="ma" inputmode="decimal" value="20" autocomplete="off"></label>
       <label for="rr" id="rrl" hidden>저항값 (Ω)<input id="rr" inputmode="decimal" value="150" autocomplete="off"></label>
       <label for="str">같은 줄의 수<input id="str" inputmode="numeric" value="1" autocomplete="off"></label>
     </div>
@@ -89,7 +90,7 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);paddin
     <p class="small muted" id="ltn"></p></div>
   <div class="grid g2">
     <div class="card"><h3>손으로 계산하기</h3><ol><li>LED 전압: Vf × 개수</li><li>남는 전압: 전원 − LED 전압</li><li>저항(Ω): 남는 전압 ÷ 전류(A). 20mA는 0.02A</li><li>전류(A): 남는 전압 ÷ 저항(Ω)</li><li>저항 전력(W): 남는 전압 × 전류(A)</li></ol><p>12V, Vf 3.0V, 3개, 20mA이면 12 − 9 = 3V, 3 ÷ 0.02 = <b>150Ω</b>입니다.</p></div>
-    <div class="card"><h3>작업할 때</h3><ul><li>저항 크기는 보통 2012를 쓰고, 2835 LED에는 3216이나 더 큰 것을 씁니다.</li><li>계산은 이해와 확인용입니다. 실제 부품은 지시서 값을 씁니다.</li><li>줄마다 저항을 하나씩 둡니다. 여러 줄이 저항 하나를 같이 쓰면 밝기와 전류가 고르지 않습니다.</li><li>LED도 극성이 있습니다. 한 개만 거꾸로여도 그 줄이 모두 꺼집니다.</li><li>정전류 드라이버를 쓰는 조명은 드라이버가 전류를 정하므로 이 계산을 쓰지 않습니다.</li></ul></div>
+    <div class="card"><h3>작업할 때</h3><ul><li>저항 크기는 보통 2012를 쓰고, 2835 LED에는 3216이나 더 큰 것을 씁니다.</li><li>2835는 정격이 150mA여도 촘촘히 배치하면 뜨거워집니다. 보통 40mA 이하로 쓰고, 높여도 70%(105mA)를 넘기지 않습니다.</li><li>계산은 이해와 확인용입니다. 실제 부품은 지시서 값을 씁니다.</li><li>줄마다 저항을 하나씩 둡니다. 여러 줄이 저항 하나를 같이 쓰면 밝기와 전류가 고르지 않습니다.</li><li>LED도 극성이 있습니다. 한 개만 거꾸로여도 그 줄이 모두 꺼집니다.</li><li>정전류 드라이버를 쓰는 조명은 드라이버가 전류를 정하므로 이 계산을 쓰지 않습니다.</li></ul></div>
   </div>
 </section>
 
@@ -319,10 +320,16 @@ $('ttab').innerHTML = TANT.map(t => `<tr><td class="mono">${t.k}</td><td class="
 $('a-bend').innerHTML = art.bend();
 
 /* LED 계산 */
-const L = Object.assign({ m: 'r', v: 12, n: 3, vf: '3.0', ma: '20', rr: '150', str: '1', led: 'x', sz: '2012' }, store.get('parts-led'));
+const L = Object.assign({ m: 'r', v: 12, n: 3, vf: '3.0', ma: '20', rr: '150', str: '1', led: '3', sz: '2012' }, store.get('parts-led'));
 const num = s => { const x = parseFloat(String(s).replace(',', '.')); return x > 0 ? x : NaN; };
 const f1 = x => x >= 100 ? x.toFixed(0) : x.toFixed(1).replace(/\.0$/, ''), f2 = x => String(+x.toFixed(2));
 const pw = w => w < 1 ? f1(w * 1000) + 'mW' : w.toFixed(2) + 'W';
+/* LED 종류별 정격 전류와 보통 쓰는 한도(mA). 2835는 촘촘히 배치하므로 최대 정격의 70%(max), 열 때문에 보통 40mA 이하 */
+const KIND = {
+  3: { n: '3파이', rate: 20, lim: 20, t: '3파이 LED의 정격 전류는 20mA입니다.' },
+  5: { n: '5파이', rate: 50, lim: 50, t: '5파이 LED의 정격 전류는 50mA로 계산합니다. 20~30mA급 제품도 있으니 규격서를 확인하세요.' },
+  2835: { n: '2835', rate: 150, max: 105, lim: 40, t: '2835의 정격은 150mA이지만 촘촘히 배치하면 열이 많이 납니다. 보통 40mA 이하로 쓰고, 높여도 정격의 70%인 105mA를 넘기지 않습니다.' },
+};
 /* 계산기에서 고르는 저항 크기. 2835에는 3216 이상을 쓴다 */
 const LZ = SIZES.filter(s => s.p >= 0.125), chip = () => LZ.find(s => s.mm === L.sz) || LZ[0];
 $('lz').innerHTML = LZ.map(s => `<button type="button" data-sz="${s.mm}">${s.mm} <span style="font-weight:400">${s.pt}</span></button>`).join('');
@@ -332,16 +339,18 @@ const stat = a => `<div class="stats">${a.map(([k, v]) => `<div><span>${k}</span
 function drawLed() {
   const r = L.m === 'r', vf = num(L.vf), ma = num(L.ma), rr = num(L.rr), str = Math.max(1, Math.round(num(L.str) || 1));
   for (const [id, k, v] of [['lmode', 'm', L.m], ['lv', 'v', L.v], ['ln', 'n', L.n], ['lk', 'led', L.led], ['lz', 'sz', chip().mm]]) press($(id), $(id).querySelector(`[data-${k}="${v}"]`));
+  const K = KIND[L.led], lim = K ? K.lim : r ? Infinity : ma;
+  $('lhint').textContent = K ? K.t : 'LED 규격서에 있는 Vf와 전류를 적습니다.'; $('mab').hidden = !r && !!K;
   $('mal').textContent = r ? '흘릴 전류 (mA)' : 'LED 정격 전류 (mA)'; $('rrl').hidden = $('rpick').hidden = r;
-  const bad = !vf || !ma || (!r && !rr);
+  const bad = !vf || (r || !K ? !ma : false) || (!r && !rr);
   $('lth').textContent = bad ? '3개부터 6개까지 한눈에 보기' : r ? `한눈에 보기: Vf ${vf}V, ${ma}mA일 때 저항값` : `한눈에 보기: Vf ${vf}V, 저항 ${fmtR(rr)}일 때 전류`;
-  $('ltn').textContent = r ? '괄호 안은 계산값이고, 굵은 값은 그보다 크거나 같은 표준 저항(E24)입니다.' : '정격 전류를 넘으면 빨간색으로 표시합니다.';
+  $('ltn').textContent = r ? '괄호 안은 계산값이고, 굵은 값은 그보다 크거나 같은 표준 저항(E24)입니다.' : `전류가 ${f1(lim)}mA를 넘으면 빨간색으로 표시합니다.`;
   $('ltn').textContent += ` 빨간색 크기는 고른 ${chip().mm} 저항으로 여유가 부족할 때 필요한 크기입니다.`;
   if (bad) { $('vbar').innerHTML = ''; $('ltab').innerHTML = ''; $('lout').innerHTML = '<p class="msg bad"><b>빈칸이 있습니다.</b> Vf, 전류, 저항을 0보다 큰 숫자로 넣어 주세요.</p>'; return; }
   $('ltab').innerHTML = [3, 4, 5, 6].map(n => `<tr><td>${n}개</td>${[12, 24].map(v => {
     const q = r ? ledR(v, n, vf, ma) : ledI(v, n, vf, rr); if (!(q.vr > 0)) return '<td class="muted">전압 부족</td>';
     const R = r ? nextE24(q.r) : rr, w = q.vr * q.vr / R, z = fits(w) ? '' : `<br><span class="small" style="color:var(--bad)">${need(w) || '칩 1개로 부족'}</span>`;
-    return r ? `<td><b>${fmtR(R)}</b> (${f1(q.r)}Ω)${z}</td>` : `<td><span ${q.ma > ma * 1.001 ? 'style="color:var(--bad);font-weight:700"' : ''}>${f1(q.ma)}mA</span>${z}</td>`; }).join('')}</tr>`).join('');
+    return r ? `<td><b>${fmtR(R)}</b> (${f1(q.r)}Ω)${z}</td>` : `<td><span ${q.ma > lim * 1.001 ? 'style="color:var(--bad);font-weight:700"' : ''}>${f1(q.ma)}mA</span>${z}</td>`; }).join('')}</tr>`).join('');
   const sum = L.n * vf, vr = +(L.v - sum).toFixed(6);
   if (!(vr > 0)) {
     $('vbar').innerHTML = `<div style="flex:1;background:#b93226;color:#fff">LED ${L.n}개에 ${f2(sum)}V 필요, 전원은 ${L.v}V</div>`; $('vbar').setAttribute('aria-label', '전압 부족');
@@ -353,16 +362,20 @@ function drawLed() {
   const R = r ? nextE24(vr / ma * 1000) : rr, I = vr / R, w = vr * I, up = (L.v * 1.05 - sum) / R * 1000;
   let h = stat(r ? [['쓸 저항(표준값)', fmtR(R)], ['이때 전류', f1(I * 1000) + 'mA'], ['저항이 쓰는 전력', pw(w)], [`${chip().mm} (${chip().pt})의 사용률`, load(w) + '%']] : [['LED에 흐르는 전류', f1(I * 1000) + 'mA'], ['저항이 쓰는 전력', pw(w)], [`${chip().mm} (${chip().pt})의 사용률`, load(w) + '%']]);
   h += `<p>${L.v}V − (${f2(vf)}V × ${L.n}개) = ${f2(vr)}V, ${r ? `${f2(vr)}V ÷ ${+(ma / 1000).toPrecision(4)}A = <b>${f1(vr / ma * 1000)}Ω</b>` : `${f2(vr)}V ÷ ${rr}Ω = <b>${+I.toPrecision(3)}A</b>`}${str > 1 ? `<br>${str}줄이면 저항도 ${str}개이고, 전원은 모두 ${f1(I * 1000 * str)}mA를 냅니다.` : ''}</p>`;
-  if (!r && I * 1000 > ma * 1.001) h += `<p class="msg bad"><b>정격 전류를 넘습니다.</b> ${fmtR(nextE24(vr / ma * 1000))} 이상의 저항이 필요합니다.</p>`;
+  const now = I * 1000;
+  if (now > lim * 1.001) h += `<p class="msg bad"><b>${!K?.max || now > K.rate * 1.001 ? 'LED 정격 전류를 넘습니다.' : now > K.max * 1.001 ? `정격의 70%인 ${K.max}mA를 넘습니다.` : `보통 쓰는 ${K.lim}mA를 넘어 열이 많이 납니다.`}</b> ${f1(lim)}mA 이하로 쓰려면 ${fmtR(nextE24(vr / lim * 1000))} 이상의 저항이 필요합니다.</p>`;
   const over = w > chip().p * 1.0001, n2 = need(w);
   h += fits(w) ? `<p class="msg ok"><b>${chip().mm} 저항을 쓸 수 있습니다.</b> 정격의 절반 이하라 여유가 있습니다.</p>`
-    : `<p class="msg bad"><b>${chip().mm} 저항은 ${over ? '쓸 수 없습니다' : '여유가 부족합니다'}.</b> ${over ? '정격 전력을 넘어 타거나 끊어질 수 있습니다.' : '정격의 절반을 넘어 뜨거워집니다.'} ${n2 ? `${n2}을 고르세요.` : '칩 1개로는 부족합니다. 전류를 줄이거나 LED 수를 늘려 남는 전압을 줄이세요.'}</p>`;
+    : `<p class="msg bad"><b>${chip().mm} 저항은 ${over ? '쓸 수 없습니다' : '여유가 부족합니다'}.</b> ${over ? '정격 전력을 넘어 타거나 끊어질 수 있습니다.' : '정격의 절반을 넘어 뜨거워집니다.'} ${n2 ? `${n2}${n2.endsWith('이상') ? '을' : '를'} 고르세요.` : '칩 1개로는 부족합니다. 전류를 줄이거나 LED 수를 늘려 남는 전압을 줄이세요.'}</p>`;
   if (L.led === '2835' && chip().p < 0.25) h += '<p class="msg">2835 LED에는 보통 3216 이상을 씁니다.</p>';
   h += vr < L.v * .15 ? `<p class="msg bad"><b>남는 전압이 너무 작습니다.</b> 전원이 5%만 높아져도 전류가 ${f1(I * 1000)}mA에서 ${f1(up)}mA로 바뀝니다. LED 수를 줄이는 편이 안전합니다.</p>` : `<p class="small muted">전원이 5% 높아지면 전류는 ${f1(up)}mA가 됩니다.</p>`;
   $('lout').innerHTML = h; store.set('parts-led', L);
 }
-for (const [id, k] of [['lmode', 'm'], ['lv', 'v'], ['ln', 'n'], ['lk', 'led'], ['lz', 'sz']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; L[k] = k === 'v' || k === 'n' ? +b.dataset[k] : b.dataset[k];
-  if (k === 'led') L.sz = L.led === '2835' ? (chip().p < 0.25 ? '3216' : L.sz) : '2012';
+for (const [id, k] of [['lmode', 'm'], ['lv', 'v'], ['ln', 'n'], ['lk', 'led'], ['lz', 'sz']]) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const was = L.led; L[k] = k === 'v' || k === 'n' ? +b.dataset[k] : b.dataset[k];
+  if (k === 'led') {
+    if (L.led === '2835') { if (chip().p < 0.25) L.sz = '3216'; } else if (was === '2835') L.sz = '2012';
+    if (KIND[L.led]) $('ma').value = L.ma = String(KIND[L.led].lim);
+  }
   drawLed(); });
 for (const k of ['vf', 'ma', 'rr', 'str']) { $(k).value = L[k]; $(k).addEventListener('input', () => { L[k] = $(k).value; drawLed(); }); }
 $('rpick').innerHTML = [47, 68, 100, 150, 220, 330, 470, 1000].map(x => `<button type="button" data-r="${x}">${fmtR(x)}</button>`).join('');
